@@ -1,0 +1,9 @@
+apiVersion: pavedroads.dev/v1
+kind: App
+name: merchant-app
+owner: merchants
+purpose: Lets a business sign up and see its money
+tier: critical
+data: confidential
+components:
+  web: {type: web}
