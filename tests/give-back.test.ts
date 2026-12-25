@@ -47,6 +47,15 @@ test('giving money back', async t => {
     assert.doesNotMatch((await visit(`${address}/payments/${PAYMENT}`, { key: KEY })).text, /<form class="fields"/)
   })
 
+  await t.test('the page says that money goes back only while it does', async () => {
+    const look = async (state: string) => {
+      says('refunds', 'GET /refunds', { status: 200, body: { refunds: [{ refund: 'ref_1', payment: PAYMENT, amount: 500, state, at: '2026-12-24T14:10:00Z' }] } })
+      return (await visit(`${address}/payments/${PAYMENT}?asked=yes`, { key: KEY })).text
+    }
+    for (const state of ['asked', 'sent']) assert.match(await look(state), /We are giving the money back/)
+    for (const state of ['done', 'failed']) assert.doesNotMatch(await look(state), /We are giving the money back/, state)
+  })
+
   await t.test('an amount that nobody understands is not sent', async () => {
     const before = toRefunds().length, { status, text } = await visit(`${address}/refunds`, { key: KEY, form: { ...form, amount: '12,50' } })
     assert.equal(status, 422)

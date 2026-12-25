@@ -37,6 +37,20 @@ test('the page of a business', async t => {
     assert.match(text, /since the payout of Thursday 24 December/)
   })
 
+  await t.test('A customer paid in the second before the payout', async () => {
+    const last = { payout: 'out_1', day: '2026-12-24', at: '2026-12-24T02:30:04Z', amount: 900, currency: 'GBP', state: 'sent' }
+    says('payouts', 'GET /payouts', { status: 200, body: { payouts: [last], owed: 1971 } })
+    says('payments', 'GET /payments', { status: 200, body: { payments: [paid('2026-12-24T02:30:03Z', 2004)] } })
+    says('refunds', 'GET /refunds', { status: 200, body: { refunds: [] } })
+    const { text } = await visit(`${address}/money`, { key: KEY })
+    assert.match(text, /<p class="big">£19\.71<\/p>/, 'the ledger says what leaves next, and not the time of the payment')
+    assert.match(text, /is off already/)
+    says('payouts', 'GET /payouts', { status: 200, body: { payouts: [last], owed: 97 } })
+    assert.match((await visit(`${address}/money`, { key: KEY })).text, /£0\.97.*We pay out from £1\.00 on/s)
+    says('payouts', 'GET /payouts', { status: 200, body: { payouts: [last] } })
+    assert.match((await visit(`${address}/money`, { key: KEY })).text, /£0\.00/, 'without a word of the ledger we count ourselves')
+  })
+
   await t.test('A busy weekend', async () => {
     const all = Array.from({ length: 120 }, (_, i) => ({ ...paid(new Date(Date.UTC(2026, 11, 27) - i * 60_000).toISOString(), 100), payment: `pay_${String(i).padStart(16, '0')}` }))
     says('refunds', 'GET /refunds', { status: 200, body: { refunds: [] } })

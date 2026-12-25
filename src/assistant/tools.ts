@@ -33,7 +33,7 @@ export const toolsOf = ({ business }: Business): Tool[] => [
   },
   {
     name: 'list_payouts', description: 'What we paid to the bank of this business, the newest first.', inputSchema: NOTHING,
-    use: asking('payouts', async () => ({ payouts: (await payoutsOf(business)).map(({ payout, day, amount, state }) => ({ payout, day, ...money(amount), state })) }))
+    use: asking('payouts', async () => ({ payouts: (await payoutsOf(business)).payouts.map(({ payout, day, amount, state }) => ({ payout, day, ...money(amount), state })) }))
   }
 ]
 

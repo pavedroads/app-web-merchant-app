@@ -69,12 +69,17 @@ Each form SHALL carry a key of its own, so the same press that arrives twice sig
 
 ### Requirement: The page says what is on its way
 
-`web` SHALL show what was taken since the last payout, minus what was given back since then, and the next working day.
+`web` SHALL show what leaves with the next payout, and the next working day. `payouts` says it, after our fee and to the penny. While it does not, `web` SHALL count by itself what was taken since the last payout, minus what was given back since then, and say that this is before our fee.
 
 #### Scenario: Two coffees since the last payout
 
 - **WHEN** a café took £3.40 twice since its last payout, and gave £1.00 back
 - **THEN** £5.80 is on its way
+
+#### Scenario: A customer paid in the second before the payout
+
+- **WHEN** a payment is older than the last payout, and the ledger heard of it only after it
+- **THEN** it stands there as on its way, because we still owe it
 
 #### Scenario: A busy weekend
 

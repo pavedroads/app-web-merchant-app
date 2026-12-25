@@ -8,14 +8,18 @@ import { onItsWay } from './on-its-way.ts'
 
 /** A part that is missing: its app did not answer. The page opens all the same, and says so. */
 export type Money = { payments?: Payment[]; refunds?: Refund[]; payouts?: Payout[]; next?: Next }
-/** What leaves with the next payout. `hasMore`: there were too many payments to count, so it is more than this. */
-export type Next = { amount: number; hasMore: boolean }
+/**
+ * What leaves with the next payout. `isExact`: this is what the ledger owes, after our fee. While it does not say so we count ourselves, before the fee:
+ * then a payment of the last seconds before a payout is missing, and `hasMore` means that there were too many to count.
+ */
+export type Next = { amount: number; hasMore: boolean; isExact?: boolean }
 
 export async function moneyOf(business: string): Promise<Money> {
-  const [payments, refunds, payouts] = await Promise.all([
+  const [payments, refunds, paidOut] = await Promise.all([
     orNothing('payments', paymentsOf(business)), orNothing('refunds', refundsOf(business)), orNothing('payouts', payoutsOf(business))
   ])
-  const next = payments && refunds && payouts && await orNothing('payments', nextOf(business, payments, refunds, payouts[0]))
+  const payouts = paidOut?.payouts, owed = paidOut?.owed
+  const next = owed !== undefined ? { amount: owed, hasMore: false, isExact: true } : payments && refunds && payouts && await orNothing('payments', nextOf(business, payments, refunds, payouts[0]))
   return { payments, refunds, payouts, next }
 }
 
