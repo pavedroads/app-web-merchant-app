@@ -21,7 +21,7 @@ For cafés, clinics and plumbers. The team Merchants owns it: ask them before yo
 
 ## Try it in five minutes
 
-You need Node 26, and Docker for the last command.
+You need Node 26. The last command also needs Docker and [`pave`](https://github.com/pavedroads/pave/blob/main/docs/install.md).
 
 ```sh
 npm ci
