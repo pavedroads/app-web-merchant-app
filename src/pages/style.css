@@ -1,0 +1,161 @@
+/* The look of Paved Roads: white and calm, a dark road, and gold where the way goes on. */
+:root {
+  --ground: #f5f8fa; --paper: #fff; --ink: #172235; --text: #44525f; --quiet: #5b6876; --line: #d7dfe5;
+  --far: #eef3f7; --near: #e3ebf1; --way: #22324a; --gold: #f2c14e;
+  --press: #172235; --on-press: #fff; --press-more: #2b3d59; --link: #205aaa;
+  --good: #115e4f; --good-soft: #e7f4ef; --bad: #8c2a20; --bad-soft: #fceeec; --wait: #6b4a00; --wait-soft: #fff5db;
+  --round: 14px; --side: max(1.25rem, 50vw - 34rem);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0e1725; --paper: #172235; --ink: #f2f5f8; --text: #c5cfda; --quiet: #9eadbd; --line: #2f405a;
+    --far: #1d2b42; --near: #233450; --way: #38507a;
+    --press: #f2c14e; --on-press: #172235; --press-more: #f7d47f; --link: #9cc3f5;
+    --good: #96dbc8; --good-soft: #14372f; --bad: #f5b8b0; --bad-soft: #421f1b; --wait: #f7d98f; --wait-soft: #3b3013;
+  }
+}
+
+*, ::before, ::after { box-sizing: border-box; margin: 0; }
+html { font: 1.0625rem/1.55 system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+body { min-height: 100vh; display: flex; flex-direction: column; background: var(--ground); color: var(--text); overflow-x: clip; }
+h1, h2, h3, strong, th { color: var(--ink); }
+h1 { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; }
+h2 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -.01em; }
+h3 { font-size: 1.0625rem; }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 6px; }
+code { font: .9em/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+.lead { font-size: 1.15rem; max-width: 40rem; }
+.quiet { color: var(--quiet); font-size: .94rem; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 1; background: var(--paper); padding: .6rem 1rem; border-radius: 8px; }
+.skip:focus { top: .75rem; }
+
+/* The bar at the top, and the line at the bottom */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1.5rem; min-height: 4.5rem; padding: .7rem var(--side); background: var(--paper); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: .65rem; color: var(--ink); font-weight: 700; font-size: 1.15rem; letter-spacing: -.01em; text-decoration: none; }
+nav { display: flex; align-items: center; gap: .15rem; }
+nav:has(.link) { margin-right: -.7rem; }
+nav a, .link { padding: .45rem .7rem; color: var(--text); text-decoration: none; }
+nav a:not(.button):hover, .link:hover { background-color: transparent; color: var(--ink); text-decoration: underline; }
+nav [aria-current] { color: var(--ink); font-weight: 650; background: linear-gradient(var(--gold), var(--gold)) 50% 100% / calc(100% - 1.4rem) 3px no-repeat; }
+nav .button { color: var(--on-press); }
+main { flex: 1; width: 100%; padding: 2.25rem var(--side) 3.5rem; }
+main > * + * { margin-top: 1.25rem; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 2rem; padding: 1.25rem var(--side); border-top: 1px solid var(--line); color: var(--quiet); font-size: .9rem; }
+
+/* What a person can press, and what they can fill in */
+button, .button { display: inline-block; font: inherit; font-weight: 650; text-align: center; text-decoration: none; cursor: pointer; border: 0; border-radius: 10px; padding: .75rem 1.35rem; background: var(--press); color: var(--on-press); }
+button:hover, .button:hover { background: var(--press-more); }
+.buttons { display: flex; flex-wrap: wrap; gap: .75rem; }
+.small { padding: .45rem .95rem; }
+.second { background: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--quiet); }
+.second:hover { background: var(--near); }
+.link { background: none; font-weight: 400; }
+.fields { display: grid; gap: 1.25rem; max-width: 30rem; justify-items: start; }
+.field { display: grid; gap: .3rem; width: 100%; }
+label, legend { color: var(--ink); font-weight: 650; }
+input:not([type=radio]) { font: inherit; width: 100%; padding: .7rem .85rem; color: var(--ink); background: var(--paper); border: 1.5px solid var(--quiet); border-radius: 10px; }
+input[aria-invalid] { border: 2px solid var(--bad); }
+.trouble { color: var(--bad); font-weight: 600; }
+.money { position: relative; }
+.money::before { content: "£"; position: absolute; left: .9rem; top: .75rem; color: var(--quiet); }
+.money input { padding-left: 1.9rem; font-variant-numeric: tabular-nums; }
+
+/* Boxes, words and lists */
+.box { background: var(--paper); border: 1px solid var(--line); border-radius: var(--round); padding: 1.5rem; }
+.box > * + * { margin-top: .75rem; }
+.say { border-radius: 10px; padding: .85rem 1.1rem; background: var(--wait-soft); color: var(--wait); }
+.say.bad { background: var(--bad-soft); color: var(--bad); }
+.say.good { background: var(--good-soft); color: var(--good); }
+.say strong, .say a { color: inherit; }
+.is { display: inline-block; white-space: nowrap; border-radius: 99px; padding: .05rem .65rem; font-size: .87rem; font-weight: 600; background: var(--wait-soft); color: var(--wait); }
+.is.bad { background: var(--bad-soft); color: var(--bad); }
+.quiet + .quiet:not(:empty)::before { content: "· "; }
+table { width: 100%; border-collapse: collapse; }
+table + table { margin-top: 1.5rem !important; }
+caption { text-align: left; padding: .5rem 0; color: var(--quiet); font-size: .94rem; }
+caption span { float: right; font-variant-numeric: tabular-nums; }
+td, th { padding: .62rem 0; border-top: 1px solid var(--line); text-align: left; font-weight: 400; vertical-align: baseline; }
+tbody th { width: 4.6rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td:last-child { text-align: right; padding-left: 1rem; }
+.sum { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr:has(a):hover { background: var(--far); }
+/* The whole line is the link. It hangs on the cell, because in Safari nothing can hang on a line of a table */
+.box { container-type: inline-size; }
+tbody th { position: relative; }
+th a::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 100cqi; }
+details { border-top: 1px solid var(--line); }
+summary { cursor: pointer; padding: .62rem 0; color: var(--link); }
+
+/* The road. It leads from the counter to the bank, and its gold line drives on slowly */
+.road, .stops::before { height: 18px; border-radius: 9px; background: repeating-linear-gradient(90deg, var(--gold) 0 18px, transparent 18px 36px) 0 50% / 36px 3px repeat-x, var(--way); animation: drive 3s linear infinite; }
+@keyframes drive { to { background-position: 36px 50%, 0 0; } }
+@media (prefers-reduced-motion: reduce) { .road, .stops::before { animation: none; } }
+.road { position: relative; margin: 1.4rem 0 1rem; }
+.road::before, .road::after, .stops li::before { content: ""; position: absolute; top: -6px; left: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--way); border: 5px solid var(--gold); }
+.road::after { left: auto; right: 0; }
+.big { color: var(--ink); font-weight: 700; font-size: clamp(2.4rem, 1.6rem + 3.6vw, 3.6rem); line-height: 1.1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.ends { display: flex; justify-content: space-between; gap: 1.5rem; }
+.ends > :last-child { text-align: right; }
+.columns, .stack { display: grid; gap: 1.25rem; align-items: start; }
+@media (min-width: 60rem) { .columns { grid-template-columns: 3fr 2fr; } }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+
+/* The first page */
+.welcome { position: relative; display: flex; justify-content: space-between; gap: 3rem; margin: -2.25rem calc(50% - 50vw) 0; padding: clamp(2.5rem, 6vw, 4.5rem) var(--side) clamp(11rem, 23vw, 18rem); background: var(--paper); overflow: hidden; }
+.welcome > div { position: relative; }
+.welcome h1 { font-size: clamp(2.1rem, 1.3rem + 3.4vw, 3.4rem); max-width: 13em; }
+.welcome .lead { margin: 1.1rem 0 1.75rem; max-width: 34rem; }
+.glimpse { flex: 0 0 19rem; align-self: start; box-shadow: 0 18px 40px -18px #17223566; }
+.glimpse .big { font-size: 2.6rem; }
+@media (max-width: 62rem) { .glimpse { display: none; } }
+.hills { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(10rem, 24vw, 20rem); }
+.far { fill: var(--far); } .near { fill: var(--near); } .way { fill: var(--way); }
+.dash { fill: none; stroke: var(--gold); }
+.part { margin-top: 3.5rem; }
+.pair h2 { margin-bottom: .35rem; }
+.pair { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.stops { position: relative; list-style: none; padding: 0; margin-top: 1.75rem; display: grid; gap: 2.5rem; grid-template-columns: repeat(3, 1fr); }
+.stops::before { content: ""; position: absolute; top: 0; left: 0; right: 0; }
+.stops li { position: relative; padding-top: 2.75rem; }
+.stops h3 { margin: .3rem 0 .2rem; }
+.stops .big { font-size: 2rem; }
+@media (max-width: 48rem) {
+  .stops { grid-template-columns: 1fr; gap: 2rem; padding-left: 3.25rem; }
+  .stops::before { right: auto; left: 6px; bottom: 0; width: 18px; height: auto; background: repeating-linear-gradient(var(--gold) 0 18px, transparent 18px 36px) 50% 0 / 3px 36px repeat-y, var(--way); animation: none; }
+  .stops li { padding-top: 0; }
+  .stops li::before { top: 4px; left: -3.25rem; }
+}
+
+/* The till, and the pretend card page */
+.line { fill: none; stroke: currentcolor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.goods { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); }
+.goods button { display: grid; gap: .1rem; text-align: left; padding: 1.1rem 1.2rem; background: var(--paper); color: var(--text); font-weight: 400; box-shadow: inset 0 0 0 1px var(--line); border-radius: var(--round); }
+.goods button:hover { box-shadow: inset 0 0 0 2.5px var(--gold); }
+.goods .line { margin-bottom: .5rem; }
+.goods .sum { font-size: 1.35rem; }
+.cards { border: 0; padding: 0; display: grid; gap: .75rem; }
+.cards legend { padding-bottom: .6rem; }
+.card { display: flex; gap: .9rem; align-items: center; padding: .9rem 1.1rem; border-radius: var(--round); background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--line); cursor: pointer; font-weight: 400; color: var(--text); }
+.card strong { display: block; }
+.card:has(:checked) { box-shadow: inset 0 0 0 2.5px var(--gold); }
+.card:has(:focus-visible) { outline: 3px solid var(--link); outline-offset: 3px; }
+.card input { width: 1.2rem; height: 1.2rem; accent-color: var(--way); flex: none; }
+.mini { margin-left: auto; flex: none; width: 3.4rem; height: 2.15rem; border-radius: 6px; padding: .45rem; background: linear-gradient(130deg, #38507a, #172235); }
+.mini::before { content: ""; display: block; width: .8rem; height: .6rem; border-radius: 3px; background: #f2c14e; }
+.mini.tok_declined_ { background: none; box-shadow: inset 0 0 0 1.5px var(--quiet); }
+.mini.tok_slow_ { background: linear-gradient(130deg, #4f9c8b, #115e4f); }
+.narrow { max-width: 32rem; margin-inline: auto; }
+.narrow > * + *, .loose > * + * { margin-top: 1.4rem; }
+.tick { fill: none; stroke: var(--good); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 40rem) {
+  .box { padding: 1.15rem; }
+  nav a:not(.button):first-child { margin-left: -.7rem; }
+  footer { display: block; }
+  .is { white-space: normal; border-radius: 10px; }
+  tbody th { width: 4.2rem; }
+}
