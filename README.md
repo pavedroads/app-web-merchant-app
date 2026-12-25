@@ -1,10 +1,25 @@
 # merchant-app
 
-Lets a business sign up and see its money
+Where a small business signs up, sees its money, gives some of it back and tries a till. The agent of a business can read the same money, and nothing more.
 
-It belongs to the team merchants. Who may open it stands in [app.yaml](app.yaml), and what it promises stands in [openspec/](openspec/).
+![The page of a café: what is on its way to its bank, its payments, payouts and refunds](docs/pictures/money.png)
 
-## Try it
+The company is invented, and so is every business in it. No real money moves here.
+
+## For whom
+
+For cafés, clinics and plumbers. The team Merchants owns it: ask them before you change what the app promises.
+
+| Component | What it is | Who may open it |
+|---|---|---|
+| `web` | The pages | Everybody |
+| `assistant` | The same money for an agent, in MCP. It only reads | An agent with the key of its business |
+
+| The first page | On a phone at night | The pretend card page |
+|---|---|---|
+| ![The first page: take cards today, have your money the next working day](docs/pictures/first-page.png) | ![The money of a café on a phone, in dark colours](docs/pictures/money-on-a-phone-at-night.png) | ![A customer chooses one of three pretend cards](docs/pictures/card-page.png) |
+
+## Try it in five minutes
 
 You need Node 26, and Docker for the last command.
 
@@ -14,48 +29,31 @@ npm test
 pave app run
 ```
 
-The last command starts the app on your laptop, and says where to open it.
+The last command says where `web` runs. A café has signed up there already. Put its key behind the address, and you are that café:
 
-## Your first change
+```text
+http://localhost:<port>/key/the-key-of-corner-cafe-on-your-laptop-only-
+```
 
-Say on the first page when you are open. It takes ten minutes, and you see every part once.
+Take a payment at the till, open a payment and give a part of it back. The apps around this one are played from [tests/stand-ins/](tests/stand-ins/), so nothing leaves your laptop, and their lists stay as they are.
 
-1. **Say what you want.** Add this to `openspec/specs/web/spec.md`:
+## Where things stand
 
-   ```md
-   ### Requirement: It says when somebody answers
-
-   The first page SHALL show the hours in which a person answers.
-
-   #### Scenario: Yuki looks for the hours
-
-   - **WHEN** somebody opens `/`
-   - **THEN** the page shows `Open from 9 to 17`
-   ```
-2. **Write the test**, with the name of the scenario, in `tests/web.test.ts`:
-
-   ```ts
-   test('Yuki looks for the hours', async t => {
-     const { address } = await start(t, 'web')
-     assert.match(await (await fetch(address)).text(), /Open from 9 to 17/)
-   })
-   ```
-   `npm test` fails now. That is right.
-3. **Write the code**: one more line in the page in `src/web.ts`, below the purpose:
-
-   ```html
-   <p>Open from ${9} to ${17}</p>
-   ```
-4. **Send it.** Make a branch, push it, and open a pull request. Its page has the address of a preview.
-
-## What next
-
-| You want | Do this |
+| Folder | What is in it |
 |---|---|
-| Customers may open it | `openTo: [public]` in `app.yaml` |
-| Only our own people | `openTo: [staff]`, or one team: `openTo: [team/settlement]`. They sign in before your page sees them |
-| Ask another app | `calls: [payments]` in `app.yaml`, then `call('payments', 'GET /holds/r-17')` |
-| Take a form | A route `POST /...`. `body` holds the fields. Answer with `status: 303` and a `location` |
-| Keep something | `pave app add db --type database`, a file in [tables/](tables/), then `query(...)` |
+| [openspec/](openspec/) | What the app promises. Each promise has a test of the same name |
+| [app.yaml](app.yaml) | Who may open it, whom it asks, what it keeps |
+| [src/web.ts](src/web.ts), [src/assistant.ts](src/assistant.ts) | The two components: every address they answer |
+| [src/business/](src/business/) | Signing up, and the key |
+| [src/money/](src/money/) | What is on its way, amounts and days |
+| [src/neighbours/](src/neighbours/) | What we ask payments, refunds, payouts and the identity check |
+| [src/pages/](src/pages/) | The pages, their style and the one script |
+| [src/platform/](src/platform/) | What speaks with the platform. It comes from the starter |
 
-How to run it: [docs/run.md](docs/run.md). When it fails: [docs/when-it-fails.md](docs/when-it-fails.md). What speaks with the platform: [src/platform/](src/platform/).
+There is no framework. A page is made here and is one piece: its style is in it, and it loads nothing from anywhere. Only the card page has a script, because the browser itself speaks with payments there. So a card never comes to us.
+
+## How it is released
+
+A merge into `main` runs in development, and then in staging. For production somebody asks and an approver says yes. Nobody writes a version by hand.
+
+How to run it: [docs/run.md](docs/run.md). When it fails: [docs/when-it-fails.md](docs/when-it-fails.md).

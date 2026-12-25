@@ -1,0 +1,7 @@
+[
+  {"method": "GET", "path": "/refunds", "answer": {"status": 200, "body": {"refunds": [
+    {"refund": "ref_000000000laptop2", "payment": "pay_000000000laptop4", "business": "biz_cornercafe000001", "amount": 500, "currency": "GBP", "reason": "cold coffee", "state": "sent", "at": "2026-12-24T14:10:00Z"},
+    {"refund": "ref_000000000laptop1", "payment": "pay_000000000laptop1", "business": "biz_cornercafe000001", "amount": 420, "currency": "GBP", "reason": "", "state": "done", "at": "2026-12-23T10:05:00Z"}
+  ]}}},
+  {"method": "POST", "path": "/refunds", "answer": {"status": 202, "body": {"refund": "ref_000000000laptop3", "state": "asked"}}}
+]

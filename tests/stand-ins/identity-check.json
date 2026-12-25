@@ -1,0 +1,3 @@
+[
+  {"method": "POST", "path": "/checks", "answer": {"status": 200, "body": {"state": "real"}}}
+]
