@@ -44,9 +44,10 @@ function way(money: Money, now: Temporal.Instant): Part {
     <p class="quiet">${noteOn(next)}</p>`
 }
 
-function noteOn({ amount, hasMore }: Next): string {
+function noteOn({ amount, hasMore, isExact }: Next): string {
   if (amount < 0) return 'You gave more back than you took since then. It comes off your next payout.'
   if (amount < 100) return 'We pay out from £1.00 on. Less than that waits for the next day.'
+  if (isExact) return `Our fee of ${FEE} for each payment is off already.`
   return `Before our fee of ${FEE} for each payment.${hasMore ? ' You took more payments than we count here, so it is more than this.' : ''}`
 }
 

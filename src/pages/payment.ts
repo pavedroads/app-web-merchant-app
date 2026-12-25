@@ -17,6 +17,7 @@ type Again = { status: number; text: string; amount: string; reason: string; key
 export function paymentPage(payment: Payment, refunds: Refund[] | undefined, { asked = false, again }: { asked?: boolean; again?: Again } = {}): Answer {
   const mine = refunds?.filter(refund => refund.payment === payment.payment)
   const left = mine && leftOf(payment, mine)          // without refunds, nobody knows
+  const goesBack = asked && (!mine || mine.some(({ state }) => state === 'asked' || state === 'sent'))          // somebody may open this address again next week
   return frame({
     status: again?.status, title: `Payment of ${pounds(payment.amount)}`, signedIn: true,
     body: html`
@@ -25,7 +26,7 @@ export function paymentPage(payment: Payment, refunds: Refund[] | undefined, { a
   <h1>${pounds(payment.amount)}</h1>
   <p>${stateOf(payment)} ${dayInWords(dayOf(payment.at))}, ${timeOf(payment.at)}</p>
   <p><code class="quiet">${payment.payment}</code></p>
-  ${asked ? html`<p class="say good" role="status">We are giving the money back. It takes a moment until your customer has it.</p>` : ''}
+  ${goesBack ? html`<p class="say good" role="status">We are giving the money back. It takes a moment until your customer has it.</p>` : ''}
   ${!mine ? missing('refunds', `/payments/${payment.payment}`) : mine.length > 0 ? html`<section class="box"><h2>Given back</h2>${refundLines(mine, false)}</section>` : ''}
   ${left || again ? form(payment, left, again) : ''}
 </div>`
