@@ -47,4 +47,10 @@ It uses the same forms as a person, and needs no browser:
 
 The platform starts the image with the name of a component from `app.yaml`. The program makes the tables that are missing, answers `/health`, and prints `ready`. When it has to stop, it takes nothing new, finishes what it began, and ends.
 
-Settings and secrets stand in `app.yaml`. The only secret is `IDENTITY_CHECK_KEY`, for the partner that knows real businesses.
+Settings and secrets stand in `app.yaml`. The only secret is `IDENTITY_CHECK_KEY`, for the partner that knows real businesses. Each environment has its own, and without it `web` does not start there:
+
+```sh
+pave secret set merchant-app/IDENTITY_CHECK_KEY --env staging
+```
+
+You type the value and see nothing. In production somebody else says yes to it. A new one replaces the old one by itself.
