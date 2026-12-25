@@ -12,6 +12,5 @@
   {"method": "GET", "path": "/payments/pay_000000000laptop2", "answer": {"status": 200, "body": {"payment": "pay_000000000laptop2", "business": "biz_cornercafe000001", "amount": 650, "currency": "GBP", "state": "taken", "at": "2026-12-24T12:30:18Z", "givenBack": 0}}},
   {"method": "GET", "path": "/payments/pay_000000000laptop1", "answer": {"status": 200, "body": {"payment": "pay_000000000laptop1", "business": "biz_cornercafe000001", "amount": 420, "currency": "GBP", "state": "taken", "at": "2026-12-23T09:12:54Z", "givenBack": 0}}},
   {"method": "GET", "path": "/payments/{payment}", "answer": {"status": 404, "body": {"message": "There is no payment with this name.", "page": "https://pavedroads.dev/no/not-found/"}}},
-  {"method": "OPTIONS", "path": "/payments", "answer": {"status": 204, "headers": {"access-control-allow-origin": "*", "access-control-allow-headers": "content-type, idempotency-key"}}},
-  {"method": "POST", "path": "/payments", "answer": {"status": 201, "body": {"payment": "pay_000000000laptop6", "state": "taken"}, "headers": {"access-control-allow-origin": "*", "access-control-allow-headers": "content-type, idempotency-key"}}}
+  {"method": "POST", "path": "/payments", "answer": {"status": 201, "body": {"payment": "pay_000000000laptop6", "state": "taken"}}}
 ]
