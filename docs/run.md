@@ -16,6 +16,8 @@
 
 A merge into `main` runs in development by itself, and then in staging. For production somebody asks, and an approver says yes: `pave release promote merchant-app`.
 
+Try a change in staging. In development nobody can sign up, because the partner that knows real businesses has no address there.
+
 | What you want to know | Where |
 |---|---|
 | Does it run, and which version? | `pave app status merchant-app` |
@@ -31,6 +33,8 @@ curl -H "Authorization: Bearer the-key-of-corner-cafe-on-your-laptop-only-" -H "
   -d '{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "list_payments", "arguments": {}}}' \
   http://localhost:<port>/mcp
 ```
+
+In our environments the address is `http://assistant-merchant-app.<environment>.pavedroads.localhost:7080/mcp`.
 
 There are three tools: `list_payments`, `list_refunds` and `list_payouts`. What a person typed is marked as data in the answer.
 
