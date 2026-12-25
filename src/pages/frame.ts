@@ -43,7 +43,7 @@ export function frame({ title, body, signedIn = false, isCardPage = false, here,
 <main id="main">${body}</main>
 <footer>
   <p><strong>This company is invented.</strong> No real money moves here, so never type a real name, address or card.</p>
-  <p><a href="https://github.com/pavedroads/app-web-merchant-app">How this page is made</a></p>
+  <p><a href="https://github.com/pavedroads/product-web-merchant-app">How this page is made</a></p>
 </footer>
 ${script ? html`<script></script>` : ''}
 </body>
